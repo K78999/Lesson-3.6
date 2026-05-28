@@ -1,0 +1,55 @@
+﻿@model Lesson_3._6.Models.Book
+
+@{
+    ViewData["Title"] = "Thêm Sách";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h2>Thêm Sách Mới</h2>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    @ViewBag.Message
+                </div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label for="Name" class="form-label">Tên sách</label>
+                    <input type="text" class="form-control @(ViewContext.ModelState.ContainsKey("Name") && ViewContext.ModelState["Name"].Errors.Any() ? "is-invalid" : "")" 
+                           id="Name" name="Name" value="@Model?.Name" required>
+                    @if (ViewContext.ModelState.ContainsKey("Name") && ViewContext.ModelState["Name"].Errors.Any())
+                    {
+                        <div class="invalid-feedback d-block">
+                            @foreach (var error in ViewContext.ModelState["Name"].Errors)
+                            {
+                                <span>@error.ErrorMessage</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="Price" class="form-label">Giá</label>
+                    <input type="number" step="0.01" class="form-control @(ViewContext.ModelState.ContainsKey("Price") && ViewContext.ModelState["Price"].Errors.Any() ? "is-invalid" : "")" 
+                           id="Price" name="Price" value="@Model?.Price" required>
+                    @if (ViewContext.ModelState.ContainsKey("Price") && ViewContext.ModelState["Price"].Errors.Any())
+                    {
+                        <div class="invalid-feedback d-block">
+                            @foreach (var error in ViewContext.ModelState["Price"].Errors)
+                            {
+                                <span>@error.ErrorMessage</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <button type="submit" class="btn btn-primary">Thêm</button>
+            </form>
+        </div>
+    </div>
+</div>
+
